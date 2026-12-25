@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多引擎划词搜索 · 设置</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.4em; margin-bottom: 4px; }
+    .hint {
+      background: rgba(127, 127, 127, 0.12);
+      border-left: 4px solid #888;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 12px 0 24px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid rgba(127,127,127,0.25); }
+    th { font-weight: 600; white-space: nowrap; }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border: 1px solid rgba(127,127,127,0.5);
+      border-radius: 4px;
+      font: inherit;
+    }
+    input.short { width: 4.5em; text-align: center; }
+    .engine-label { white-space: nowrap; font-weight: 600; }
+    .actions { margin-top: 20px; display: flex; gap: 12px; }
+    button {
+      font: inherit;
+      padding: 8px 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(127,127,127,0.5);
+      background: rgba(127,127,127,0.12);
+      cursor: pointer;
+    }
+    button:hover { background: rgba(127,127,127,0.22); }
+    #status { margin-top: 14px; font-weight: 600; white-space: pre-wrap; }
+    #status.ok { color: #1a7f37; }
+    #status.err { color: #c00; }
+    code { background: rgba(127,127,127,0.15); padding: 1px 5px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>多引擎划词搜索 · 设置</h1>
+  <div class="hint">
+    用法提示：在网页上选中一段文字，点右键，菜单里会出现下面的条目；
+    <strong>在右键菜单展开后按对应字母（菜单里显示为 (x)）即可直接搜索</strong>。
+    例如 Google 搜索的快捷键是 <code>g</code>，菜单展开后按 <code>g</code> 就会把选中文字丢给 Google 搜索。
+    把勾选取消即可隐藏某个引擎的菜单条目。
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>启用</th>
+        <th>名称</th>
+        <th>菜单快捷键</th>
+        <th>搜索链接（必须包含 %s 占位符）</th>
+      </tr>
+    </thead>
+    <tbody id="engine-rows">
+      <!-- 由 options.js 动态生成 -->
+    </tbody>
+  </table>
+
+  <div class="actions">
+    <button id="save" type="button">保存</button>
+    <button id="reset" type="button">恢复默认</button>
+  </div>
+
+  <div id="status" role="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
