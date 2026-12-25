@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "多引擎划词搜索",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "选中网页文字，右键即可在 Google、Google 学术、小红书、GitHub、B站的搜索页新标签中打开，每个引擎可单独开关并设置菜单快捷键。",
   "permissions": ["contextMenus", "storage"],
   "background": {
+    "scripts": ["background.js"],
     "service_worker": "background.js"
   },
   "action": {
@@ -25,7 +26,10 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "context-search-addon@zhangjun1996",
-      "strict_min_version": "121.0"
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }

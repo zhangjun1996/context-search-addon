@@ -72,16 +72,16 @@ Firefox 正式版只认"经过签名的"扩展，免费签名由 Mozilla 的加�
 
 ## 打包方法
 
-> 懒人通道：本仓库的 [Releases 页面](https://github.com/zhangjun1996/context-search-addon/releases/latest) 已经放好了打包好的 `context-search-addon-1.0.0.xpi`，直接下载即可（注意它未签名，正式版 Firefox 仍需走方法 B 签名后再装）。
+> 懒人通道：本仓库的 [Releases 页面](https://github.com/zhangjun1996/context-search-addon/releases/latest) 已经放好了打包好的 `context-search-addon-1.0.1.xpi`，直接下载即可（注意它未签名，正式版 Firefox 仍需走方法 B 签名后再装）。
 
 在本扩展的根目录（有 `manifest.json` 的这层）执行：
 
 ```bash
 mkdir -p dist
-zip -r dist/context-search-addon-1.0.0.xpi manifest.json background.js options.html options.js icons
+zip -r dist/context-search-addon-1.0.1.xpi manifest.json background.js options.html options.js icons
 ```
 
-产物是 `dist/context-search-addon-1.0.0.xpi`（xpi 其实就是 zip，只是换了后缀）。
+产物是 `dist/context-search-addon-1.0.1.xpi`（xpi 其实就是 zip，只是换了后缀）。
 
 ## 常见问题
 
@@ -92,6 +92,8 @@ zip -r dist/context-search-addon-1.0.0.xpi manifest.json background.js options.h
 
 ## 给开发者的话
 
-- 结构：`manifest.json`（MV3 清单）、`background.js`（service worker，建菜单＋处理点击）、`options.html`/`options.js`（设置页）、`icons/`（图标）。
+- 结构：`manifest.json`（MV3 清单）、`background.js`（后台脚本，建菜单＋处理点击）、`options.html`/`options.js`（设置页）、`icons/`（图标）。
+- 后台声明同时写了 `scripts` 和 `service_worker` 两个键：Firefox 用 `scripts`（不写会被校验器拦下："Unsupported /background/service_worker ... without /background/scripts"），Chrome 用 `service_worker`，两边各取所需。
+- 清单里的 `data_collection_permissions: {"required": ["none"]}` 是对 Mozilla 数据收集新规的声明：本扩展不收集、不存储任何个人数据（只有你选中的文字按你的点击发往你选的搜索引擎）。
 - 快捷键的原理：`menus.create` 的标题里写 `(&x)`，Firefox 会把 `x` 变成该菜单项的访问键（`&` 本身不显示），中文界面里显示成 `(x)`。
 - 设置存 `storage.local` 的 `engines` 键；后台监听 `storage.onChanged`，保存后自动 `menus.removeAll()` 再重建，即时生效。
