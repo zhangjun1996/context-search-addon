@@ -72,6 +72,8 @@ Firefox 正式版只认"经过签名的"扩展，免费签名由 Mozilla 的加�
 
 ## 打包方法
 
+> 懒人通道：本仓库的 [Releases 页面](https://github.com/zhangjun1996/context-search-addon/releases/latest) 已经放好了打包好的 `context-search-addon-1.0.0.xpi`，直接下载即可（注意它未签名，正式版 Firefox 仍需走方法 B 签名后再装）。
+
 在本扩展的根目录（有 `manifest.json` 的这层）执行：
 
 ```bash
